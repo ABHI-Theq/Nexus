@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Theme Design Tokens: Warm Indigo & Slate */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  --color-border-card: #e2e8f0;
+  --color-bg-card: #ffffff;
+  --color-bg-hover: #f8fafc;
+  
+  --color-sidebar: #ffffff;
+  --color-sidebar-border: #e2e8f0;
+  
+  /* Primary buttons & highlights (Indigo) */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-text: #ffffff;
+  --color-primary-glow: rgba(99, 102, 241, 0.15);
+  
+  /* Active navigation states (Indigo) */
+  --color-nav-active-bg: #e0e7ff;
+  --color-nav-active-border: #c7d2fe;
+  --color-nav-active-text: #4338ca;
+  
+  /* Soft theme badges (Indigo) */
+  --color-badge-bg: #e0e7ff;
+  --color-badge-border: #c7d2fe;
+  --color-badge-text: #4338ca;
+  
+  /* Secondary buttons (Slate) */
+  --color-secondary-bg: #f1f5f9;
+  --color-secondary-hover: #e2e8f0;
+  --color-secondary-border: #cbd5e1;
+  --color-secondary-text: #334155;
+  
+  --color-scrollbar-track: #f8fafc;
+  --color-scrollbar-thumb: #cbd5e1;
 }
 
-@theme inline {
+.dark {
+  /* Dark Theme Design Tokens: Cyber Slate & Mint/Emerald */
+  --background: #070b13;
+  --foreground: #f8fafc;
+  
+  --color-border-card: #172033;
+  --color-bg-card: #0e1525;
+  --color-bg-hover: #172033;
+  
+  --color-sidebar: #0a0e1a;
+  --color-sidebar-border: #172033;
+  
+  /* Primary buttons & highlights (Mint/Emerald) */
+  --color-primary: #10b981;
+  --color-primary-hover: #059669;
+  --color-primary-text: #070b13;
+  --color-primary-glow: rgba(16, 185, 129, 0.25);
+  
+  /* Active navigation states (Mint/Emerald) */
+  --color-nav-active-bg: rgba(16, 185, 129, 0.1);
+  --color-nav-active-border: rgba(16, 185, 129, 0.2);
+  --color-nav-active-text: #10b981;
+  
+  /* Soft theme badges (Mint/Emerald) */
+  --color-badge-bg: rgba(16, 185, 129, 0.1);
+  --color-badge-border: rgba(16, 185, 129, 0.2);
+  --color-badge-text: #10b981;
+  
+  /* Secondary buttons (Slate) */
+  --color-secondary-bg: #0e1525;
+  --color-secondary-hover: #172033;
+  --color-secondary-border: #172033;
+  --color-secondary-text: #cbd5e1;
+  
+  --color-scrollbar-track: #070b13;
+  --color-scrollbar-thumb: #1e293b;
+}
+
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-border-card: var(--color-border-card);
+  --color-bg-card: var(--color-bg-card);
+  --color-bg-hover: var(--color-bg-hover);
+  --color-sidebar: var(--color-sidebar);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-text: var(--color-primary-text);
+  --color-nav-active-bg: var(--color-nav-active-bg);
+  --color-nav-active-border: var(--color-nav-active-border);
+  --color-nav-active-text: var(--color-nav-active-text);
+  --color-badge-bg: var(--color-badge-bg);
+  --color-badge-border: var(--color-badge-border);
+  --color-badge-text: var(--color-badge-text);
+  --color-secondary-bg: var(--color-secondary-bg);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-border: var(--color-secondary-border);
+  --color-secondary-text: var(--color-secondary-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dynamic Grid Pattern */
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+}
+.dark .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(16, 185, 129, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.015) 1px, transparent 1px);
+}
+
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 9999px;
+  border: 1px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Custom radial spotlight */
+.spotlight-radial {
+  background: radial-gradient(circle 600px at var(--x, 50%) var(--y, 50%), rgba(16, 185, 129, 0.03), transparent 80%);
+}
+.dark .spotlight-radial {
+  background: radial-gradient(circle 600px at var(--x, 50%) var(--y, 50%), rgba(16, 185, 129, 0.04), transparent 80%);
 }

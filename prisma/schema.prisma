@@ -1,0 +1,36 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"   // Explicit Prisma v7 core provider
+  output   = "./generated"     // Creates a local folder inside your 'prisma/' directory
+}
+
+model User {
+  id          String    @id
+  email       String    @unique
+  headline    String?   
+  location    String?
+  contacts    Contact[]
+  createdAt   DateTime  @default(now())
+}
+
+model Contact {
+  id                  String   @id @default(uuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName           String
+  lastName            String
+  email               String?
+  company             String?
+  position            String?
+  connectedOn         String?
+  url                 String?
+  semanticDescription String?  
+
+  embedding           Unsupported("vector(768)")?
+  createdAt           DateTime @default(now())
+
+  @@index([userId])
+}
